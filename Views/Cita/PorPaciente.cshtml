@@ -1,0 +1,50 @@
+﻿@model IEnumerable<CitasApp.Models.Cita>
+
+<div class="container mt-4">
+    <div class="mb-3">
+        <h2>Historial de Citas</h2>
+        <h5 class="text-muted">Paciente: <span class="text-primary">@ViewBag.NombrePaciente</span></h5>
+    </div>
+    <hr />
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Este paciente no tiene citas médicas registradas en el sistema.
+        </div>
+    }
+    else
+    {
+        <table class="table table-hover table-bordered">
+            <thead class="table-secondary">
+                <tr>
+                    <th>Médico Especialista</th>
+                    <th>Fecha de Cita</th>
+                    <th>Hora</th>
+                    <th>Motivo de Consulta</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@(item.Medico?.nombre ?? "No asignado")</td>
+                        <td>@item.fecha.ToString("dd/MM/yyyy")</td>
+                        <td>@item.hora.ToString("hh:mm tt")</td>
+                        <td>@item.motivo</td>
+                        <td>
+                            <span class="badge @(item.estado == "Confirmada" ? "bg-success" : "bg-warning text-dark")">
+                                @item.estado
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <div class="mt-4">
+        <a asp-controller="Paciente" asp-action="Index" class="btn btn-secondary">Volver a Pacientes</a>
+    </div>
+</div>

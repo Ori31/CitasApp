@@ -1,0 +1,28 @@
+﻿@model CitasApp.Models.Medico
+
+<div class="container mt-4">
+    <h2>Registrar Nuevo Médico</h2>
+    <hr />
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Create" method="post">
+                <div class="form-group mb-3">
+                    <label asp-for="nombre" class="control-label fw-bold">Nombre del Médico</label>
+                    <input asp-for="nombre" class="form-control" required />
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="especialidad" class="control-label fw-bold">Especialidad Médica</label>
+                    <input asp-for="especialidad" class="form-control" required />
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="NumeroLicencia" class="control-label fw-bold">Número de Licencia</label>
+                    <input asp-for="NumeroLicencia" class="form-control" required />
+                </div>
+                <div class="form-group mt-4">
+                    <button type="submit" class="btn btn-success">Guardar Médico</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
