@@ -1,3 +1,4 @@
+using CitasApp.Application.Interfaces;
 using CitasApp.Application.Services;
 using CitasApp.Domain.Interfaces;
 using CitasApp.Infrastructure.Repositories;
@@ -8,14 +9,17 @@ builder.Services.AddCors(options =>
         policy.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader());
 });
 builder.Services.AddControllers();
+
 // Repositorios
 builder.Services.AddScoped<IPacienteRepository, JsonPacienteRepository>();
 builder.Services.AddScoped<IMedicoRepository, JsonMedicoRepository>();
 builder.Services.AddScoped<ICitaRepository, JsonCitaRepository>();
+builder.Services.AddScoped<ICalculadoraService, CalculadoraService>();
 // Servicios de aplicación
 builder.Services.AddScoped<PacienteService>();
 builder.Services.AddScoped<MedicoService>();
 builder.Services.AddScoped<CitaService>();
+
 var app = builder.Build();
 app.UseHttpsRedirection();
 app.UseCors();
