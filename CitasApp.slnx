@@ -1,3 +1,7 @@
 <Solution>
-  <Project Path="CitasApp.csproj" />
+  <Project Path="CitasApp_Api/CitasApp_Api.csproj" />
+  <Project Path="CitasApp_Application/CitasApp_Application.csproj" />
+  <Project Path="CitasApp_Domain/CitasApp_Domain.csproj" />
+  <Project Path="CitasApp_Infrastructure/CitasApp_Infrastructure.csproj" />
+  <Project Path="CitasApp_Web/CitasApp_Web.csproj" />
 </Solution>
