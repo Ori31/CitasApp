@@ -3,17 +3,11 @@
     public class Cita
     {
         public int Id { get; set; }
-
-        public int pacienteId { get; set; }
-
-        public int medicoId { get; set; }
-
-        public DateOnly fecha {  get; set; }
-        public TimeOnly hora {  get; set; }
-        public string motivo { get; set; }
-        public string estado { get; set; }
-
-        public Paciente? Paciente { get; set; }
-        public Medico? Medico { get; set; }
+        public int PacienteId { get; set; }
+        public int MedicoId { get; set; }
+        public DateOnly Fecha { get; set; }
+        public TimeOnly Hora { get; set; }
+        public string Motivo { get; set; } = string.Empty;
+        public string Estado { get; set; } = "Pendiente";
     }
 }

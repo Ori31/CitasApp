@@ -3,12 +3,9 @@
     public class Medico
     {
         public int Id { get; set; }
-        public string nombre { get; set; }
-        public string apellido { get; set; }
-
-        public string especialidad { get; set; }
-
-        public string NumeroLicencia { get; set; }
-
+        public string Nombre { get; set; } = string.Empty;
+        public string Apellido { get; set; } = string.Empty;
+        public string Especialidad { get; set; } = string.Empty;
+        public string NumeroLicencia { get; set; } = string.Empty;
     }
 }

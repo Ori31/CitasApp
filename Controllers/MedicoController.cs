@@ -1,33 +1,19 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using CitasApp.Models;
+﻿using CitasApp.Interfaces;
+using Microsoft.AspNetCore.Mvc;
 
 namespace CitasApp.Controllers
 {
     public class MedicoController : Controller
     {
-        // Datos simulados en memoria según el documento
-        public static List<Medico> Medicos = new List<Medico>
-        {
-            new Medico { Id = 1, nombre = "Dr. Carlos Reyes", especialidad = "Medicina General", NumeroLicencia = "MG-10421" },
-            new Medico { Id = 2, nombre = "Dra. Patricia Vega", especialidad = "Pediatría", NumeroLicencia = "PD-20835" },
-            new Medico { Id = 3, nombre = "Dr. Roberto Sánchez", especialidad = "Cardiología", NumeroLicencia = "CA-30117" }
-        };
+        private readonly IMedicoRepository _repo;
+        public MedicoController(IMedicoRepository repo) { _repo = repo; }
 
-        // GET: Medico/Index
-        public IActionResult Index()
-        {
-            return View(Medicos);
-        }
+        public IActionResult Index() => View(_repo.ObtenerTodos());
 
-        // GET: Medico/Detalle/5
         public IActionResult Detalle(int id)
         {
-            var medico = Medicos.FirstOrDefault(m => m.Id == id);
-            if (medico == null)
-            {
-                return NotFound();
-            }
-            return View(medico);
+            var medico = _repo.ObtenerPorId(id);
+            return medico == null ? NotFound() : View(medico);
         }
     }
 }

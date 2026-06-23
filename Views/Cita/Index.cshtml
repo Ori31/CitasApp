@@ -1,37 +1,32 @@
-﻿@model IEnumerable<CitasApp.Models.Cita>
+﻿@model List<CitasApp.Models.Cita>
+@using CitasApp.Models
 
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Control de Citas Médicas</h2>
-    </div>
+@{
+    var pacientes = ViewBag.Pacientes as List<Paciente>;
+    var medicos = ViewBag.Medicos as List<Medico>;
+}
 
-    <table class="table table-striped table-bordered">
-        <thead class="table-dark">
-            <tr>
-                <th>Paciente</th>
-                <th>Médico</th>
-                <th>Fecha</th>
-                <th>Hora</th>
-                <th>Motivo</th>
-                <th>Estado</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td class="fw-bold">@(item.Paciente?.nombre ?? "No asignado")</td>
-                    <td>@(item.Medico?.nombre ?? "No asignado")</td>
-                    <td>@item.fecha.ToString("dd/MM/yyyy")</td>
-                    <td>@item.hora.ToString("hh:mm tt")</td>
-                    <td>@item.motivo</td>
-                    <td>
-                        <span class="badge @(item.estado == "Confirmada" ? "bg-success" : "bg-warning text-dark")">
-                            @item.estado
-                        </span>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-</div>
+<h1>Agenda de citas</h1>
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Fecha</th>
+        <th>Hora</th>
+        <th>Paciente</th>
+        <th>Médico</th>
+        <th>Motivo</th>
+        <th>Estado</th>
+    </tr>
+    @foreach (var c in Model)
+    {
+        var paciente = pacientes?.FirstOrDefault(p => p.Id == c.PacienteId);
+        var medico = medicos?.FirstOrDefault(m => m.Id == c.MedicoId);
+        <tr>
+            <td>@c.Fecha.ToString("dd/MM/yyyy")</td>
+            <td>@c.Hora.ToString("HH:mm")</td>
+            <td>@(paciente != null ? $"{paciente.Nombre} {paciente.Apellido}" : "—")</td>
+            <td>@(medico != null ? $"{medico.Nombre} {medico.Apellido}" : "—")</td>
+            <td>@c.Motivo</td>
+            <td>@c.Estado</td>
+        </tr>
+    }
+</table>
