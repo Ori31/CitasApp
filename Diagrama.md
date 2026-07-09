@@ -1,4 +1,4 @@
-```markdown
+
 # Diagrama de Arquitectura: CitasApp
 
 Este documento ilustra la arquitectura base sobre la cual está construida la aplicación `CitasApp`, utilizando el patrón de **Arquitectura Hexagonal (Puertos y Adaptadores)**.
