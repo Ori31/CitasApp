@@ -38,66 +38,38 @@ CitasApp es un sistema web de gestión de citas médicas desarrollado con ASP.NE
 
 ---
 
-## ¿Cómo funciona? (Arquitectura Hexagonal)
+## ¿Por qué Arquitectura Hexagonal?
 
-El sistema evoluciona del tradicional patrón MVC para implementar el patrón de **Puertos y Adaptadores**, dividiéndose en las siguientes capas lógicas:
+La decisión de migrar de un MVC tradicional a una **Arquitectura Hexagonal** (también conocida como Puertos y Adaptadores) responde a tres beneficios fundamentales para la calidad y escalabilidad del software:
 
-1. **Dominio (Core):** Contiene las entidades principales (`Paciente`, `Medico`, `Cita`) y las reglas de negocio puras. No tiene dependencias externas.
-2. **Aplicación (Puertos):** Define los casos de uso (servicios) y las interfaces de los repositorios. Dicta *qué* debe hacer el sistema sin importar *cómo* se implemente.
-3. **Infraestructura (Adaptadores de Salida):** Implementa las interfaces de la capa de aplicación. Aquí se encuentra el acceso a datos (mediante lectura de archivos JSON o bases de datos con Entity Framework Core/SQLite).
-4. **Presentación (Adaptadores de Entrada):** La capa web en ASP.NET Core MVC. Los controladores reciben las peticiones HTTP (ej. `/Paciente/Paciente`), invocan los servicios de la capa de aplicación y devuelven las vistas Razor (`.cshtml`).
+1. **Aislamiento del Dominio:** Las reglas de negocio (las entidades médicas, citas, y servicios) son el núcleo de la aplicación. Al aislarlas, aseguramos que cambios en la interfaz gráfica (Bootstrap) o en la base de datos (pasar de JSON a SQLite o SQL Server) no afecten la lógica central.
+2. **Alta Testabilidad:** Al depender de interfaces (puertos) en lugar de implementaciones concretas, es posible crear pruebas unitarias (Mocks) para la lógica de negocio sin necesidad de conectarse a una base de datos real o montar un servidor web.
+3. **Mantenibilidad a largo plazo:** Si mañana se requiere desarrollar una API REST o una aplicación móvil, la capa de `Core` permanecerá intacta; simplemente se añadiría un nuevo *Adaptador de Entrada*.
 
----
+### Diagrama de la Arquitectura CitasApp
 
-## Tecnologías utilizadas
+```mermaid
+flowchart LR
+    subgraph Presentacion ["Capa de Presentación (Web)"]
+        MVC[Controladores MVC y Vistas Razor]
+    end
 
-| Tecnología | Uso |
-|---|---|
-| **ASP.NET Core MVC (.NET 10)** | Framework principal para la capa de presentación |
-| **C#** | Lenguaje de programación |
-| **Entity Framework Core / SQLite** | ORM y base de datos para la configuración de Identity e Infraestructura |
-| **JSON / System.Text.Json** | Serialización y deserialización para persistencia de datos (Adaptadores) |
-| **Razor (.cshtml)** | Motor de plantillas para las vistas |
-| **Bootstrap 5** | Framework CSS base |
-| **CSS personalizado** | Estilos visuales propios de la aplicación |
-| **JetBrains Rider** | IDE de desarrollo |
+    subgraph Core ["Capa de Dominio y Aplicación (El Hexágono)"]
+        direction TB
+        IS[Puertos Entrada: IServices]
+        Serv[Servicios: Casos de Uso]
+        Ent[Entidades: Paciente, Cita, Medico]
+        IR[Puertos Salida: IRepositories]
+        
+        IS -.->|Implementa| Serv
+        Serv -->|Usa| Ent
+        Serv -->|Define contrato| IR
+    end
 
----
+    subgraph Infraestructura ["Capa de Infraestructura"]
+        Repo[Adaptadores: Repositorios JSON / EF Core]
+    end
 
-## Estructura del proyecto
-
-Bajo el enfoque hexagonal, la organización lógica del proyecto se divide de la siguiente manera para proteger el núcleo del negocio:
-<pre>
-CitasApp/
-├── Core/                       # Capa de Dominio y Aplicación (El Hexágono)
-│   ├── Entities/               # Modelos de dominio (Cita, Medico, Paciente)
-│   ├── Interfaces/             # Puertos (IRepositories, IServices)
-│   └── Services/               # Lógica de negocio y casos de uso
-├── Infrastructure/             # Capa de Infraestructura (Adaptadores de salida)
-│   ├── Data/                   # DbContext (EF Core) y configuraciones
-│   └── Repositories/           # Implementación de persistencia (JSON/SQLite)
-├── Web/                        # Capa de Presentación (Adaptadores de entrada)
-│   ├── Controllers/            # Controladores MVC (CitaController, etc.)
-│   ├── Views/                  # Vistas Razor por cada entidad
-│   └── wwwroot/                # Archivos estáticos (CSS, JS, imágenes, datos JSON)
-└── Program.cs                  # Configuración de Inyección de Dependencias (IoC)
-</pre>
-
-## Cláusula de uso de Inteligencia Artificial
-
-Durante el desarrollo de este proyecto se utilizó **inteligencia artificial (Claude - Anthropic)** como herramienta de apoyo en las siguientes áreas:
-
-- **Depuración (debugging):** Identificación y corrección de errores en tiempo de compilación y ejecución, incluyendo errores de deserialización JSON, referencias nulas y problemas de enrutamiento MVC.
-- **Implementación de estilos y frontend:** Diseño y escritura del CSS personalizado (`site.css`), incluyendo la creación de componentes visuales como tarjetas, avatares, cabeceras con gradiente, tablas estilizadas y diseño responsivo.
-
-El diseño lógico de la arquitectura, la estructura del proyecto y la implementación del backend fueron desarrollados por el alumno como parte del aprendizaje de la materia.
-
----
-
-*Proyecto desarrollado con fines académicos — 2026*
-
-
-
-
-
-
+    MVC -->|Invoca| IS
+    Repo -.->|Implementa| IR
+```
