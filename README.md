@@ -1,6 +1,6 @@
 # CitasApp
 
-**Alumno:** Josue Enmanuel Poot Mateo  
+**Alumno:** Sergio Orion Huerta Martinez  
 **Grupo:** 3B  
 **Materia:** Arquitectura de Software  
 **Institución:** Instituto Tecnológico de Software  
