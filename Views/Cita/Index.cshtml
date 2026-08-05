@@ -20,14 +20,14 @@
             @foreach (var item in Model)
             {
                 <tr>
-                    <td class="fw-bold">@(item.Paciente?.nombre ?? "No asignado")</td>
-                    <td>@(item.Medico?.nombre ?? "No asignado")</td>
-                    <td>@item.fecha.ToString("dd/MM/yyyy")</td>
-                    <td>@item.hora.ToString("hh:mm tt")</td>
-                    <td>@item.motivo</td>
+                    <td class="fw-bold">@(item.Paciente?.Nombre ?? "No asignado")</td>
+                    <td>@(item.Medico?.Nombre ?? "No asignado")</td>
+                    <td>@item.Fecha.ToString("dd/MM/yyyy")</td>
+                    <td>@item.Hora.ToString("hh:mm tt")</td>
+                    <td>@item.Motivo</td>
                     <td>
-                        <span class="badge @(item.estado == "Confirmada" ? "bg-success" : "bg-warning text-dark")">
-                            @item.estado
+                        <span class="badge @(item.Estado == "Confirmada" ? "bg-success" : "bg-warning text-dark")">
+                            @item.Estado
                         </span>
                     </td>
                 </tr>

@@ -1,13 +1,19 @@
-﻿namespace CitasApp.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace CitasApp.Models;
+
+public class Paciente
 {
-    public class Paciente
-    {
-        public int Id { get; set; }
-        public string nombre { get; set; }
-public string apellido { get; set; }
-        public string email { get; set; }
+    public int Id { get; set; }
 
-        public string telefono { get; set; }
+    [Required]
+    public string Nombre { get; set; } = string.Empty;
+    public string Apellido { get; set; } = string.Empty;
 
-    }
+    [Required]
+    [EmailAddress]
+    public string Email { get; set; } = string.Empty;
+
+    [Required]
+    public string Telefono { get; set; } = string.Empty;
 }

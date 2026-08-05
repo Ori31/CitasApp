@@ -19,9 +19,9 @@
             @foreach (var item in Model)
             {
                 <tr>
-                    <td>@item.nombre</td>
-                    <td>@item.email</td>
-                    <td>@item.telefono</td>
+                    <td>@item.Nombre</td>
+                    <td>@item.Email</td>
+                    <td>@item.Telefono</td>
                     <td class="text-center">
                         <a asp-action="Detalle" asp-route-id="@item.Id" class="btn btn-info btn-sm text-white">Ver Detalle</a>
                         <a asp-controller="Cita" asp-action="PorPaciente" asp-route-pacienteId="@item.Id" class="btn btn-secondary btn-sm">Ver Citas</a>

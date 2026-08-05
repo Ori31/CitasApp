@@ -1,33 +1,49 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using CitasApp.Data.Repositories;
 using CitasApp.Models;
+using Microsoft.AspNetCore.Mvc;
 
-namespace CitasApp.Controllers
+namespace CitasApp.Controllers;
+
+public class PacienteController : Controller
 {
-    public class PacienteController : Controller
+    private readonly IPacienteRepository _pacienteRepository;
+
+    public PacienteController(IPacienteRepository pacienteRepository)
     {
-        // Datos simulados en memoria según el documento
-        public static List<Paciente> Pacientes = new List<Paciente>
-        {
-            new Paciente { Id = 1, nombre = "Ana García", email = "ana@mail.com", telefono = "555-0001" },
-            new Paciente { Id = 2, nombre = "Luis Martínez", email = "luis@mail.com", telefono = "555-0002" },
-            new Paciente { Id = 3, nombre = "María López", email = "maria@mail.com", telefono = "555-0003" }
-        };
+        _pacienteRepository = pacienteRepository;
+    }
 
-        // GET: Paciente/Index
-        public IActionResult Index()
+    public IActionResult Index()
+    {
+        return View(_pacienteRepository.GetAll());
+    }
+
+    public IActionResult Detalle(int id)
+    {
+        var paciente = _pacienteRepository.GetById(id);
+        if (paciente == null)
         {
-            return View(Pacientes);
+            return NotFound();
         }
+        return View(paciente);
+    }
 
-        // GET: Paciente/Detalle/5
-        public IActionResult Detalle(int id)
+    [HttpGet]
+    public IActionResult Create()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Create(Paciente paciente)
+    {
+        if (!ModelState.IsValid)
         {
-            var paciente = Pacientes.FirstOrDefault(p => p.Id == id);
-            if (paciente == null)
-            {
-                return NotFound();
-            }
             return View(paciente);
         }
+
+        _pacienteRepository.Add(paciente);
+        return RedirectToAction(nameof(Index));
     }
 }

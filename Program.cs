@@ -1,7 +1,15 @@
+using CitasApp.Data.Repositories;
+using CitasApp.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddSingleton<IPacienteRepository, PacienteRepository>();
+builder.Services.AddSingleton<IMedicoRepository, MedicoRepository>();
+builder.Services.AddSingleton<ICitaRepository, CitaRepository>();
+builder.Services.AddSingleton<ICitaService, CitaService>();
 
 var app = builder.Build();
 
